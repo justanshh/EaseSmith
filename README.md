@@ -121,5 +121,5 @@ Copyright (c) 2026 Just Ansh. All rights reserved. No permission is granted to c
 ## Support
 
 - Bugs and feature requests: [GitHub Issues](https://github.com/justanshh/EaseSmith/issues)
-- Security reports: [SECURITY.md](SECURITY.md)
+- Contribution guidelines: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Changelog: [CHANGELOG.md](CHANGELOG.md)
