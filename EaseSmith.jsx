@@ -1,5 +1,5 @@
 ﻿/*
- * EaseSmith - keyframe ease & value clipboard for After Effects and EffectCraft
+ * EaseSmith - keyframe ease & value clipboard for EffectCraft
  * Copyright (c) 2026 Just Ansh. All rights reserved.
  *
  * PROPRIETARY AND CONFIDENTIAL. This file is not open source.
@@ -751,7 +751,7 @@ function r(J, I, K) {
 return Math.max(I, Math.min(K, J));
 }
 resB = "group{alignment:[\'fill\', \'top\'],                           groupA: Panel{orientation:\'row\',text:\'Copy\', justify:\'center\', margins:[5,8,5,4],                               groupIcons: Group{orientation:\'column\', alignment:[\'fill\',\'top\'], spacing:2,                                   halp: Button{bounds:[0,0,20,20], text:\'?\'},                                   trash: IconButton{bounds:[0,0,20,20]}                               },                               groupCopy: Group{orientation:\'column\', alignment:[\'fill\',\'top\'], justify:[\'left\'], spacing: 5,                                   copyKeyBtn: Button{bounds:[0,0,45,20],text:\'Copy\'},                                   feedbackIn: StaticText{text: \'0  \xa0\'}                               },                           },                           groupB: Group{orientation:\'row\',alignment:\'center\',                               groupPanel:Panel{orientation:\'column\', text:\'Paste\', margins:[5,8,5,0], spacing:6,                                   pasteGroup:Group{orientation:\'row\',                                       pasteEaseButn: Button{bounds:[0,0,45,20], text:\'Ease\'},                                       pasteValButn: Button{bounds:[0,0,48,20], text:\'Value\'},                                   },                                   passth: Checkbox{text:\'Pass-through\'},                               },                           },                       }";
-var e = "version: 1.7.3";
+var e = "version: 1.0.0";
 var g = "\xa0                                                             \xa0";
 var c = [];
 var u = [];
@@ -768,7 +768,7 @@ var p = w("helpMenuTitle.png", D(), i);
 G(E);
 }
 // Resolve a writable folder for the UI icons and the clipboard.
-// After Effects has Folder.userData; EffectCraft does not, so fall back to
+// Some ScriptUI hosts have Folder.userData; EffectCraft does not, so fall back to
 // the project folder and finally to the folder this script lives in.
 function easeSmithFolder() {
 var K = null;
