@@ -1,77 +1,71 @@
 ﻿# EaseSmith
 
-![EaseSmith preview](assets/preview.png)
+![EaseSmith](assets/preview.png)
 
-**A keyframe ease and value clipboard for EffectCraft.**
+A ScriptUI panel for [EffectCraft](https://effectcraft.dev) that copies the easing and values of keyframes and pastes them onto other keyframes, rescaling the ease to the target key spacing.
 
-Copy the easing or the values from one set of keyframes, select another set, and paste. EaseSmith rescales the ease to the target key spacing, so the motion keeps its shape when keys are closer together or further apart.
+Select keys, click **Copy**, select the targets, then paste with **Ease** or **Value**. The motion keeps its shape when the keys are closer together or further apart.
 
-![version](https://img.shields.io/badge/version-1.0.0-blue)
-![license](https://img.shields.io/badge/license-Proprietary-lightgrey)
-![platform](https://img.shields.io/badge/platform-EffectCraft-black)
+![Version](https://img.shields.io/badge/version-1.0.0-2f6bdc)
+![License](https://img.shields.io/badge/license-proprietary-6b7280)
+![Platform](https://img.shields.io/badge/platform-EffectCraft-2f6bdc)
 
 ## Demo
 
 ![EaseSmith panel](assets/panel.png)
 
-*The EaseSmith panel, rendered from its real ScriptUI layout.*
+*The panel: Copy with the key counter and clipboard clear, Paste Ease and Value, and Pass-through.*
 
 ## Features
 
-- **Copy once, paste many times.** One copied set of keys can be applied to the same number of target keys, or any multiple of it.
-- **Eases that fit the target.** Pasted easing is rescaled by the value and time distance between neighbouring keys.
-- **Values too.** Paste keyframe values, including shape keyframes.
-- **Pass-through aware.** Keep smooth motion pass-throughs when you want them.
-- **Scriptable.** Toolbar and shortcut tools can call `easeSmithKbar.letsCopyKeyKB()`, `pasteEaseKB()` and `pasteValueKB()`.
+- **Ease and value clipboard** - copy from any selected keyframes and paste onto the same number of keys, or any multiple of it.
+- **Rescaled eases** - pasted easing is scaled by the value and time distance between the target keys' neighbours.
+- **Values too** - paste keyframe values, including shape keyframes.
+- **Pass-through aware** - keep smooth motion pass-throughs on pasted eases when you want them.
+- **Scriptable** - toolbar tools can call the exposed copy and paste functions.
 
 ## Install
 
-EaseSmith is one file: `EaseSmith.jsx`.
-
-### EffectCraft
-
-Copy `EaseSmith.jsx` into the ScriptUI Panels folder:
+Copy `EaseSmith.jsx` into the `ScriptUI Panels` folder inside EffectCraft's settings folder:
 
 | OS | Folder |
 | --- | --- |
 | Windows | `%APPDATA%\EffectCraft\Scripts\ScriptUI Panels` |
 | macOS | `~/Library/Application Support/EffectCraft/Scripts/ScriptUI Panels` |
-| Linux | `$XDG_CONFIG_HOME/effectcraft/Scripts/ScriptUI Panels` (or `~/.config/effectcraft/...`) |
+| Linux | `$XDG_CONFIG_HOME/effectcraft/Scripts/ScriptUI Panels` (or `~/.config/effectcraft/Scripts/ScriptUI Panels`) |
 
-Windows, from the repository folder:
+Portable builds keep their data in `EffectCraftData` next to the executable, and `EFFECTCRAFT_CONFIG_DIR` overrides the settings location.
+
+On Windows, from the downloaded folder:
 
 ```powershell
 Copy-Item .\EaseSmith.jsx "$env:APPDATA\EffectCraft\Scripts\ScriptUI Panels\"
 ```
 
-Then:
-
-1. Enable **Settings â†’ Scripting & Expressions â†’ Allow Scripts to Write Files and Access Network** (needed for clipboard persistence and the panel icons).
-2. Restart EffectCraft.
-3. Open **EaseSmith** from the **Window** menu and dock it.
-
-> EffectCraft cannot run `.jsxbin` binaries, so install the `.jsx` source.
+Enable **Settings → Scripting & Expressions → Allow Scripts to Write Files and Access Network** (needed for clipboard persistence and the panel icons). Restart EffectCraft if the panel is not in the **Window** menu, then open **EaseSmith** from it.
 
 ## Quick start
 
 1. Select keyframes and click **Copy**.
-2. Select the target keyframes.
+2. Select the target keyframes (the same number, or a multiple of the copied keys).
 3. Click **Ease** to paste the easing, or **Value** to paste the values.
 
 ## Usage
 
+### Controls
+
 | Control | What it does |
 | --- | --- |
-| **Copy** | Stores the easing and values of the selected keyframes |
-| **Ease** | Applies the stored eases to the selected keys |
-| **Value** | Applies the stored values to the selected keys |
-| **Pass-through** | Keeps smooth motion pass-throughs on pasted eases |
-| **Trash** | Clears the clipboard |
-| **?** | Opens the built-in help |
+| Copy | Stores the easing and values of the selected keyframes |
+| Ease | Applies the stored eases to the selected keys |
+| Value | Applies the stored values to the selected keys |
+| Pass-through | Keeps smooth motion pass-throughs on pasted eases |
+| Trash | Clears the clipboard |
+| ? | Opens the built-in help |
 
-The number of target keys must be equal to, or a multiple of, the number of copied keys.
+### Scripting
 
-For toolbar integration, the script exposes:
+For toolbar and shortcut tools:
 
 ```jsx
 easeSmithKbar.letsCopyKeyKB();  // copy
@@ -81,21 +75,16 @@ easeSmithKbar.pasteValueKB();   // paste values
 
 ## Compatibility
 
-| Host | Status |
-| --- | --- |
-| EffectCraft 0.26.0 (Windows) | Tested: the panel loads and builds its UI |
-| Other EffectCraft versions | Not tested |
+- **EffectCraft 0.26.0, Windows** - tested: the panel builds its UI in the EffectCraft script engine.
+- **macOS and Linux** - not tested (the install paths above come from EffectCraft's documentation).
 
-Limitations:
+### Limitations
 
 - Properties must be able to interpolate. Text documents, markers, layer indexes and mask indexes cannot take eases.
-- For value pasting, the target property types must match the clipboard's.
-- Spatial properties keep their spatial tangents and roving state where the host supports them.
-
-## Roadmap
-
-- **Done:** v1.0.0 panel with copy, paste ease, paste value and pass-through.
-- **Planned:** nothing announced yet. Open an issue to request a feature.
+- Value pasting needs matching property types between the clipboard and the targets.
+- The target key count must equal, or be a multiple of, the copied key count.
+- EffectCraft cannot run `.jsxbin` binaries - install the `.jsx` source.
+- Widget appearance is drawn by the host application; the script cannot set colors or fonts.
 
 ## FAQ
 
@@ -117,27 +106,20 @@ This property type cannot take an ease.
 **"For pasting values, all target properties must match the property types of your clipboard keys."**
 Value pasting needs matching types: paste position onto position, colour onto colour, and so on.
 
-**The panel is missing from the Window menu.**
-Check the install folder, then restart the host.
+**The panel is not in the Window menu.**
+Check that the file is directly in `ScriptUI Panels` (not a subfolder), then restart EffectCraft.
 
-**Nothing is saved between runs.**
-Enable **Settings â†’ Scripting & Expressions â†’ Allow Scripts to Write Files and Access Network**.
-
-## Changelog
-
-See [CHANGELOG.md](CHANGELOG.md).
-
-## Credits
-
-Made by [Just Ansh](https://github.com/justanshh).
+**The clipboard is empty after restarting.**
+Enable **Settings → Scripting & Expressions → Allow Scripts to Write Files and Access Network**.
 
 ## License
 
-Proprietary. Copyright Â© 2026 Just Ansh. All rights reserved.
+**Proprietary** - see [LICENSE.md](LICENSE.md).
 
-No permission is granted to copy, modify, distribute, sublicense, rent or resell this software without prior written permission from the author. See [LICENSE](LICENSE.md) for the full terms.
+Copyright (c) 2026 Just Ansh. All rights reserved. No permission is granted to copy, modify, distribute, sublicense, rent or resell this software without prior written permission from the author.
 
 ## Support
 
 - Bugs and feature requests: [GitHub Issues](https://github.com/justanshh/EaseSmith/issues)
-- Security reports: see [SECURITY.md](SECURITY.md)
+- Security reports: [SECURITY.md](SECURITY.md)
+- Changelog: [CHANGELOG.md](CHANGELOG.md)
